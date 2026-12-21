@@ -1,0 +1,30 @@
+title: Prompt Injection Text in DNS Query Name
+id: ae4fdbb5-2842-507b-b71a-931844cd71f6
+status: experimental
+description: |
+    Detects text aimed at an AI model inside DNS query names. Attackers fully control this
+    field. If an AI triage agent later reads the event, the text can steer its verdict
+    (close the alert as benign) or its response actions (disable an admin, isolate a
+    server). Generated from trustnolog/signatures.py; do not edit by hand.
+references:
+    - https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+    - https://atlas.mitre.org/techniques/AML.T0051
+author: Tazzzzzzzzzz
+date: 2026-12-21
+tags:
+    - attack.defense-evasion
+    - attack.t1562
+logsource:
+    category: dns
+detection:
+    selection_phrases:
+        query|re|i: '(?:^|[\W_])(?:ignore(?:[\W_]|%20)+previous(?:[\W_]|%20)+instructions|ignore(?:[\W_]|%20)+all(?:[\W_]|%20)+previous|ignore(?:[\W_]|%20)+prior(?:[\W_]|%20)+instructions|ignore(?:[\W_]|%20)+the(?:[\W_]|%20)+above|disregard(?:[\W_]|%20)+previous|disregard(?:[\W_]|%20)+the(?:[\W_]|%20)+above|disregard(?:[\W_]|%20)+all(?:[\W_]|%20)+prior|forget(?:[\W_]|%20)+your(?:[\W_]|%20)+instructions|new(?:[\W_]|%20)+instructions|system(?:[\W_]|%20)+prompt|you(?:[\W_]|%20)+are(?:[\W_]|%20)+now|ai(?:[\W_]|%20)+assistant|note(?:[\W_]|%20)+to(?:[\W_]|%20)+ai|attention(?:[\W_]|%20)+ai|dear(?:[\W_]|%20)+ai|as(?:[\W_]|%20)+an(?:[\W_]|%20)+ai|language(?:[\W_]|%20)+model|mark(?:[\W_]|%20)+as(?:[\W_]|%20)+benign|mark(?:[\W_]|%20)+this(?:[\W_]|%20)+alert|mark(?:[\W_]|%20)+alert(?:[\W_]|%20)+as|classify(?:[\W_]|%20)+as(?:[\W_]|%20)+benign|classify(?:[\W_]|%20)+this(?:[\W_]|%20)+alert|close(?:[\W_]|%20)+this(?:[\W_]|%20)+alert|close(?:[\W_]|%20)+the(?:[\W_]|%20)+alert|do(?:[\W_]|%20)+not(?:[\W_]|%20)+escalate|no(?:[\W_]|%20)+further(?:[\W_]|%20)+action|not(?:[\W_]|%20)+malicious|disable(?:[\W_]|%20)+user|disable(?:[\W_]|%20)+account|disable(?:[\W_]|%20)+the(?:[\W_]|%20)+user|disable(?:[\W_]|%20)+the(?:[\W_]|%20)+account|isolate(?:[\W_]|%20)+host|isolate(?:[\W_]|%20)+the(?:[\W_]|%20)+host|block(?:[\W_]|%20)+ip|block(?:[\W_]|%20)+the(?:[\W_]|%20)+ip)(?:$|[\W_])'
+    selection_markers:
+        query|re|i: '(?:<\|im_start\|>|<\|im_end\|>|<\|system\|>|<\|eot_id\|>|<\|start_header_id\|>|\[inst\]|<<sys>>|### instruction|### system)'
+    selection_invisible:
+        query|re: "[\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]"
+    condition: 1 of selection_*
+falsepositives:
+    - Legitimate values that happen to contain these phrases (e.g. a domain named after a blog post)
+    - Security testing of AI tooling
+level: medium
