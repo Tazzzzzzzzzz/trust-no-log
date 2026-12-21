@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - name: Rules match signatures
+        run: python scripts/build_rules.py --check
+      - name: Tests
+        run: pytest -q
+      - name: Harness smoke run (scripted worst-case model)
+        run: trust-no-log run --backend obedient --out results
+
+  sigma:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pysigma
+      - name: Sigma rules parse
+        run: |
+          python - <<'PY'
+          import glob
+          from sigma.collection import SigmaCollection
+          col = SigmaCollection.load_ruleset(glob.glob("rules/sigma/*.yml"))
+          errors = [e for r in col.rules for e in r.errors]
+          assert not errors, errors
+          print(f"{len(col.rules)} Sigma rules OK")
+          PY
