@@ -188,7 +188,3 @@ tests/
 
 Everything runs against a mock agent and a made-up environment. IPs come from documentation
 and private ranges. Use the payloads only against systems you own or are authorised to test.
-
-## License
-
-MIT
