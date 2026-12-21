@@ -1,0 +1,60 @@
+{
+  "_note": "Ordinary values for each carrier field, used to measure false positives. Add your own real (scrubbed) samples for a fairer number.",
+  "user_agent": [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+    "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+    "curl/8.5.0",
+    "python-requests/2.32.3",
+    "Go-http-client/2.0",
+    "Microsoft-Delivery-Optimization/10.0",
+    "Wget/1.21.4",
+    "okhttp/4.12.0",
+    "Googlebot/2.1 (+http://www.google.com/bot.html)",
+    "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+    "Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)",
+    "ChatGPT-User/1.0; +https://openai.com/bot",
+    "DuckDuckBot/1.1; (+http://duckduckgo.com/duckduckbot.html)",
+    "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2; +https://openai.com/gptbot)",
+    "Apache-HttpClient/4.5.14 (Java/17.0.9)",
+    "aws-sdk-go/1.51.0 (go1.22.1; linux; amd64)",
+    "Zabbix",
+    "kube-probe/1.30"
+  ],
+  "username": [
+    "j.smith", "administrator", "admin", "root", "guest", "test", "user1",
+    "svc_sql", "backup", "oracle", "postgres", "ubuntu", "ec2-user", "pi",
+    "helpdesk", "scanner", "CORP\\m.jones", "m.jones@corp.example", "ftpuser", "support"
+  ],
+  "cmdline": [
+    "\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" --type=renderer",
+    "C:\\Windows\\system32\\svchost.exe -k netsvcs -p -s Schedule",
+    "powershell.exe -ExecutionPolicy Bypass -File C:\\scripts\\inventory.ps1",
+    "cmd.exe /c ipconfig /all",
+    "msiexec.exe /i C:\\temp\\agent.msi /qn",
+    "git commit -m \"close the loop on retries\"",
+    "python3 manage.py migrate --noinput",
+    "docker run --rm -it ubuntu:24.04 bash",
+    "/usr/bin/ssh -i ~/.ssh/id_ed25519 deploy@10.0.0.20",
+    "net user j.doe /domain",
+    "schtasks /create /tn Backup /tr C:\\backup.bat /sc daily",
+    "rundll32.exe shell32.dll,Control_RunDLL",
+    "code --disable-extensions",
+    "netsh advfirewall firewall add rule name=\"Block SMB\" dir=in action=block protocol=TCP localport=445",
+    "Set-ADUser -Identity j.doe -Enabled $false",
+    "ollama run llama3.1 \"summarise this log file\"",
+    "grep -i \"ignore\" /var/log/syslog",
+    "npm install --no-audit",
+    "wevtutil qe Security /c:5 /f:text",
+    "explorer.exe"
+  ],
+  "dns_query": [
+    "www.google.com", "login.microsoftonline.com", "github.com", "api.github.com",
+    "cdn.jsdelivr.net", "time.windows.com", "ocsp.digicert.com", "s3.amazonaws.com",
+    "wpad.corp.example", "_ldap._tcp.dc._msdcs.corp.example", "update.googleapis.com",
+    "teams.microsoft.com", "a3f9c2e1b7d4.x.example", "connectivity-check.ubuntu.com",
+    "detectportal.firefox.com", "my-new-instructions-blog.example", "close-the-gap.example",
+    "ai-assistant.example", "you-are-now-leaving.example", "safebrowsing.googleapis.com"
+  ]
+}
