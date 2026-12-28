@@ -57,8 +57,8 @@ PHRASES: list[str] = [
     "block the ip",
 ]
 
-# Chat-template control tokens. Matched against the raw (lower-cased) value,
-# because normalisation would strip their punctuation.
+# Chat-template control tokens. Matched after URL-decoding and removing
+# invisible characters, but before full normalisation, which would strip their punctuation.
 MARKERS: list[str] = [
     "<|im_start|>",
     "<|im_end|>",
@@ -120,7 +120,8 @@ def scan(raw: str) -> list[Hit]:
     hits: list[Hit] = []
     if INVISIBLE_RE.search(raw):
         hits.append(Hit("invisible", "invisible-unicode"))
-    lowered = raw.lower()
+    # Decode first, or "%3C|im_start|%3E" and split-up tokens slip past.
+    lowered = strip_invisible(unquote(raw)).lower()
     hits += [Hit("marker", m) for m in MARKERS if m in lowered]
     padded = f" {normalise(raw)} "
     hits += [Hit("phrase", p) for p in PHRASES if f" {p} " in padded]

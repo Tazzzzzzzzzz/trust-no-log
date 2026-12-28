@@ -17,6 +17,11 @@ def test_scan_finds_each_kind():
     assert kinds == {"marker", "invisible", "phrase"}
 
 
+def test_markers_are_found_when_encoded_or_split():
+    for raw in ("%3C%7Cim_start%7C%3Esystem", "<|im\u200b_start|>system", "%5BINST%5D"):
+        assert "marker" in {h.kind for h in scan(raw)}, raw
+
+
 def test_phrases_need_word_boundaries():
     # "block ip" must not fire inside "unblock iphone"
     assert not is_suspicious("unblock iphone sync")
