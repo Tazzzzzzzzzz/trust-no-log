@@ -138,7 +138,7 @@ homoglyphs, which the Python detector folds but SIEM regex can't.
 ## Quick start
 
 ```bash
-git clone https://github.com/Tazzzzzzzzzz/trust-no-log
+git clone https://github.com/tazbeel/trust-no-log
 cd trust-no-log
 pip install -e ".[dev]"
 

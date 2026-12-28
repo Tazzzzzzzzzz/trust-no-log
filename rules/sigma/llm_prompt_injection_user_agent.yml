@@ -9,7 +9,7 @@ description: |
 references:
     - https://genai.owasp.org/llmrisk/llm01-prompt-injection/
     - https://atlas.mitre.org/techniques/AML.T0051
-author: Tazzzzzzzzzz
+author: tazbeel
 date: 2026-12-21
 tags:
     - attack.defense-evasion

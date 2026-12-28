@@ -125,7 +125,7 @@ def sigma(src: dict) -> str:
         "references:",
         "    - https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
         "    - https://atlas.mitre.org/techniques/AML.T0051",
-        "author: Tazzzzzzzzzz",
+        "author: tazbeel",
         f"date: {DATE}",
         "tags:",
         "    - attack.defense-evasion",
