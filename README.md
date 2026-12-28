@@ -177,6 +177,7 @@ tests/
   source in `scripts/build_rules.py`.
 - **Real benign data:** the false-positive rate is only as good as `data/benign.json`.
   Scrubbed samples from real logs make it far more honest.
+  See [adding benign samples](docs/adding-benign-samples.md).
 
 ## Mapping
 
